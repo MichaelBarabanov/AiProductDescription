@@ -17,8 +17,14 @@
     "extra": {
         "shopware-plugin-class": "Micha\\AiProductDescription\\MichaAiProductDescription",
         "copyright": "(c) 2025, Michael Bara",
-        "manufaturerLink": "https://mbara.net",
-        "supportLink": "mailto:michael.bara2005@gmail.com",
+        "manufaturerLink": {
+            "de-DE": "https://mbara.net",
+            "en-GB": "https://mbara.net"
+        },
+        "supportLink": {
+            "de-DE": "mailto:michael.bara2005@gmail.com",
+            "en-GB": "mailto:michael.bara2005@gmail.com"
+        },
         "label": {
             "de-DE": "AI Produktbeschreibung Generator",
             "en-GB": "AI Product Description Generator"
