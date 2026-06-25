@@ -1,15 +1,15 @@
-# AI Product Description Generator — Shopware 6 Plugin
+# AI Product Description Generator - Shopware 6 Plugin
 
 Generate compelling product descriptions directly in the Shopware Admin using Claude (Anthropic) or ChatGPT (OpenAI).
 
 ## Features
 
-- ✨ **One-click AI generation** — button appears above the description field in every product
-- 🤖 **Two AI providers** — Claude (Anthropic) and ChatGPT (OpenAI), switchable per generation
-- 🌍 **Bilingual** — generates in German or English
-- 🎯 **Three writing styles** — Professional, Casual, SEO-optimized
-- 🔒 **Server-side API calls** — your API keys never leave the server
-- ⚡ **Auto mode** — reads product name, meta description and categories automatically
+- **One-click AI generation** - button appears above the description field in every product
+- **Two AI providers** - Claude (Anthropic) and ChatGPT (OpenAI), switchable per generation
+- **Bilingual** - generates in German or English
+- **Three writing styles** - Professional, Casual, SEO-optimized
+- **Server-side API calls** - your API keys never leave the server
+- **Auto mode** - reads product name, meta description and categories automatically
 
 ## Requirements
 
@@ -37,7 +37,7 @@ bin/console assets:install
 
 ## Configuration
 
-Go to **Extensions → My extensions → AI Product Description Generator → Configure**:
+Go to **Extensions -> My extensions -> AI Product Description Generator -> Configure**:
 
 | Setting | Description |
 |---|---|
@@ -49,12 +49,12 @@ At least one key is required.
 ## Usage
 
 1. Open any product in the Shopware Admin
-2. Click **✨ AI Beschreibung generieren** above the description field
+2. Click **AI Beschreibung generieren** above the description field
 3. Choose mode, AI provider, language and writing style
-4. Optionally add hints (target audience, materials, USPs…)
-5. Click **Generieren** — review the result
-6. Click **✓ Übernehmen** to apply it to the product
+4. Optionally add hints (target audience, materials, USPs...)
+5. Click **Generieren** and review the result
+6. Click **Ubernehmen** to apply it to the product
 
 ## Author
 
-**Michael Bara** — [mbara.net](https://mbara.net)
+**Michael Barabanov** - [mbara.net](https://mbara.net)

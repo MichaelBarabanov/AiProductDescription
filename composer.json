@@ -6,7 +6,7 @@
     "license": "proprietary",
     "authors": [
         {
-            "name": "Michael Bara",
+            "name": "Michael Barabanov",
             "homepage": "https://mbara.net",
             "role": "Developer"
         }
@@ -16,7 +16,7 @@
     },
     "extra": {
         "shopware-plugin-class": "Micha\\AiProductDescription\\MichaAiProductDescription",
-        "copyright": "(c) 2025, Michael Bara",
+        "copyright": "(c) 2025, Michael Barabanov",
         "manufaturerLink": {
             "de-DE": "https://mbara.net",
             "en-GB": "https://mbara.net"
