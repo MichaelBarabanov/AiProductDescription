@@ -1,0 +1,36 @@
+{
+    "name": "micha/ai-product-description",
+    "description": "AI-powered product description generator for Shopware 6 — supports Claude (Anthropic) and ChatGPT (OpenAI)",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Michael Bara",
+            "homepage": "https://mbara.net",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "shopware/core": "^6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Micha\\AiProductDescription\\MichaAiProductDescription",
+        "copyright": "(c) 2025, Michael Bara",
+        "manufaturerLink": "https://mbara.net",
+        "supportLink": "mailto:michael.bara2005@gmail.com",
+        "label": {
+            "de-DE": "AI Produktbeschreibung Generator",
+            "en-GB": "AI Product Description Generator"
+        },
+        "description": {
+            "de-DE": "Generiert überzeugende Produktbeschreibungen direkt im Shopware-Admin – powered by Claude (Anthropic) oder ChatGPT (OpenAI). Wähle Sprache, Schreibstil und Modus mit einem Klick.",
+            "en-GB": "Generate compelling product descriptions directly in the Shopware admin – powered by Claude (Anthropic) or ChatGPT (OpenAI). Choose language, tone and mode with one click."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Micha\\AiProductDescription\\": "src/"
+        }
+    }
+}

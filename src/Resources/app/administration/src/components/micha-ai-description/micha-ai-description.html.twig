@@ -1,0 +1,143 @@
+{% block micha_ai_description %}
+<div class="micha-ai-description">
+
+    <div class="micha-ai-description__trigger-bar">
+        <sw-button variant="ghost" size="small" @click="openModal">
+            ✨ AI Beschreibung generieren
+        </sw-button>
+    </div>
+
+    {% block micha_ai_description_modal %}
+    <sw-modal
+        v-if="showModal"
+        title="AI Produktbeschreibung generieren"
+        variant="large"
+        class="micha-ai-description__modal"
+        @modal-close="closeModal">
+
+        {% block micha_ai_description_modal_content %}
+
+        <sw-alert v-if="!productName" variant="warning" :closable="false">
+            Kein Produktname gefunden. Bitte speichere das Produkt zuerst.
+        </sw-alert>
+
+        <div class="micha-ai-description__row">
+
+            <div class="micha-ai-description__field-group">
+                <p class="micha-ai-description__label">Modus</p>
+                <div class="micha-ai-description__toggle">
+                    <sw-button :variant="mode === 'auto' ? 'primary' : 'ghost'" size="small" @click="mode = 'auto'">
+                        Automatisch
+                    </sw-button>
+                    <sw-button :variant="mode === 'manual' ? 'primary' : 'ghost'" size="small" @click="mode = 'manual'">
+                        Manuell
+                    </sw-button>
+                </div>
+            </div>
+
+            <div class="micha-ai-description__field-group">
+                <p class="micha-ai-description__label">AI-Anbieter</p>
+                <div class="micha-ai-description__toggle">
+                    <sw-button :variant="provider === 'claude' ? 'primary' : 'ghost'" size="small" @click="provider = 'claude'">
+                        Claude
+                    </sw-button>
+                    <sw-button :variant="provider === 'openai' ? 'primary' : 'ghost'" size="small" @click="provider = 'openai'">
+                        ChatGPT
+                    </sw-button>
+                </div>
+            </div>
+
+        </div>
+
+        <sw-alert v-if="mode === 'auto'" variant="info" :closable="false">
+            Liest <strong>Produktname</strong>, <strong>Meta-Beschreibung</strong> und <strong>Kategorien</strong> automatisch aus.
+            <span v-if="productName">&nbsp;| Name: <strong>{{ productName }}</strong></span>
+        </sw-alert>
+
+        <div class="micha-ai-description__row">
+
+            <div class="micha-ai-description__field-group">
+                <p class="micha-ai-description__label">Sprache</p>
+                <div class="micha-ai-description__toggle">
+                    <sw-button :variant="language === 'de' ? 'primary' : 'ghost'" size="small" @click="language = 'de'">
+                        Deutsch
+                    </sw-button>
+                    <sw-button :variant="language === 'en' ? 'primary' : 'ghost'" size="small" @click="language = 'en'">
+                        Englisch
+                    </sw-button>
+                </div>
+            </div>
+
+            <div class="micha-ai-description__field-group">
+                <p class="micha-ai-description__label">Schreibstil</p>
+                <div class="micha-ai-description__toggle">
+                    <sw-button :variant="tone === 'professional' ? 'primary' : 'ghost'" size="small" @click="tone = 'professional'">
+                        Professionell
+                    </sw-button>
+                    <sw-button :variant="tone === 'casual' ? 'primary' : 'ghost'" size="small" @click="tone = 'casual'">
+                        Casual
+                    </sw-button>
+                    <sw-button :variant="tone === 'seo' ? 'primary' : 'ghost'" size="small" @click="tone = 'seo'">
+                        SEO
+                    </sw-button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="micha-ai-description__field-group">
+            <p class="micha-ai-description__label">Zusätzliche Hinweise (optional)</p>
+            <textarea
+                class="micha-ai-description__textarea"
+                v-model="additionalContext"
+                placeholder="z. B. Zielgruppe, USPs, Material, Besonderheiten..."
+                rows="3">
+            </textarea>
+        </div>
+
+        <sw-alert v-if="errorMessage" variant="error" :closable="false">
+            {{ errorMessage }}
+        </sw-alert>
+
+        <div v-if="hasGeneratedDescription" class="micha-ai-description__result">
+            <p class="micha-ai-description__label">Generierte Beschreibung:</p>
+            <div class="micha-ai-description__result-text">{{ generatedDescription }}</div>
+        </div>
+
+        {% endblock %}
+
+        {% block micha_ai_description_modal_footer %}
+        <template #modal-footer>
+            <sw-button variant="ghost" :disabled="isLoading" @click="closeModal">
+                Abbrechen
+            </sw-button>
+            <sw-button
+                v-if="hasGeneratedDescription"
+                variant="ghost"
+                :disabled="isLoading"
+                @click="generateDescription">
+                ↺ Nochmal generieren
+            </sw-button>
+            <sw-button
+                v-if="hasGeneratedDescription"
+                variant="primary"
+                @click="applyDescription">
+                ✓ Übernehmen
+            </sw-button>
+            <sw-button
+                v-if="!hasGeneratedDescription"
+                variant="primary"
+                :is-loading="isLoading"
+                :disabled="!canGenerate"
+                @click="generateDescription">
+                <span v-if="isLoading">Generiert …</span>
+                <span v-else>Generieren</span>
+            </sw-button>
+        </template>
+        {% endblock %}
+
+    </sw-modal>
+    {% endblock %}
+
+</div>
+{% endblock %}
