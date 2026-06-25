@@ -49,7 +49,7 @@ At least one key is required.
 ## Usage
 
 1. Open any product in the Shopware Admin
-2. Click **AI Beschreibung generieren** above the description field
+2. Click **✨ AI Beschreibung generieren** above the description field
 3. Choose mode, AI provider, language and writing style
 4. Optionally add hints (target audience, materials, USPs...)
 5. Click **Generieren** and review the result
