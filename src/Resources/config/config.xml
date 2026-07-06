@@ -17,8 +17,8 @@
             <name>claudeApiKey</name>
             <label>Anthropic API Key (Claude)</label>
             <label lang="en-GB">Anthropic API Key (Claude)</label>
-            <helpText>API Key von console.anthropic.com — unter "API Keys"</helpText>
-            <helpText lang="en-GB">API key from console.anthropic.com — under "API Keys"</helpText>
+            <helpText>API Key von console.anthropic.com - unter "API Keys"</helpText>
+            <helpText lang="en-GB">API key from console.anthropic.com - under "API Keys"</helpText>
         </input-field>
 
     </card>

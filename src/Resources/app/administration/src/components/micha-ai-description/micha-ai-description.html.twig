@@ -3,7 +3,7 @@
 
     <div class="micha-ai-description__trigger-bar">
         <sw-button variant="ghost" size="small" @click="openModal">
-            ✨ AI Beschreibung generieren
+            AI Beschreibung generieren
         </sw-button>
     </div>
 
@@ -116,13 +116,13 @@
                 variant="ghost"
                 :disabled="isLoading"
                 @click="generateDescription">
-                ↺ Nochmal generieren
+                Nochmal generieren
             </sw-button>
             <sw-button
                 v-if="hasGeneratedDescription"
                 variant="primary"
                 @click="applyDescription">
-                ✓ Übernehmen
+                Übernehmen
             </sw-button>
             <sw-button
                 v-if="!hasGeneratedDescription"

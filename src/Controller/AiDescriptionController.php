@@ -82,7 +82,15 @@ class AiDescriptionController extends AbstractController
                 'timeout' => 30,
             ]);
 
-            $body = $response->toArray();
+            // toArray(false) avoids throwing on 4xx/5xx so the actual API error message can be read below
+            $body = $response->toArray(false);
+
+            if ($response->getStatusCode() !== 200) {
+                $apiError = $body['error']['message'] ?? 'Unbekannter API-Fehler';
+
+                return new JsonResponse(['success' => false, 'error' => 'Claude API Fehler: ' . $apiError], 502);
+            }
+
             $text = trim($body['content'][0]['text'] ?? '');
 
             if ($text === '') {
@@ -93,7 +101,7 @@ class AiDescriptionController extends AbstractController
         } catch (\Throwable $e) {
             return new JsonResponse([
                 'success' => false,
-                'error'   => 'Claude API Fehler: ' . $e->getMessage(),
+                'error'   => 'Netzwerkfehler bei der Claude API: ' . $e->getMessage(),
             ], 500);
         }
     }
@@ -127,7 +135,15 @@ class AiDescriptionController extends AbstractController
                 'timeout' => 30,
             ]);
 
-            $body = $response->toArray();
+            // toArray(false) avoids throwing on 4xx/5xx so the actual API error message can be read below
+            $body = $response->toArray(false);
+
+            if ($response->getStatusCode() !== 200) {
+                $apiError = $body['error']['message'] ?? 'Unbekannter API-Fehler';
+
+                return new JsonResponse(['success' => false, 'error' => 'OpenAI API Fehler: ' . $apiError], 502);
+            }
+
             $text = trim($body['choices'][0]['message']['content'] ?? '');
 
             if ($text === '') {
@@ -138,11 +154,14 @@ class AiDescriptionController extends AbstractController
         } catch (\Throwable $e) {
             return new JsonResponse([
                 'success' => false,
-                'error'   => 'OpenAI API Fehler: ' . $e->getMessage(),
+                'error'   => 'Netzwerkfehler bei der OpenAI API: ' . $e->getMessage(),
             ], 500);
         }
     }
 
+    /**
+     * @param string[] $categories
+     */
     private function buildUserPrompt(
         string $productName,
         string $shortDescription,
@@ -180,13 +199,13 @@ class AiDescriptionController extends AbstractController
         if ($language === 'de') {
             return "Du bist ein erfahrener E-Commerce-Texter. Schreibe eine überzeugende Produktbeschreibung auf Deutsch.\n"
                 . "Schreibstil: {$toneDesc}\n"
-                . "Format: Reiner Fließtext ohne Überschriften, ca. 100–200 Wörter.\n"
-                . "Antworte NUR mit der fertigen Beschreibung – kein Kommentar, keine Einleitung.";
+                . "Format: Reiner Fließtext ohne Überschriften, ca. 100-200 Wörter.\n"
+                . "Antworte NUR mit der fertigen Beschreibung - kein Kommentar, keine Einleitung.";
         }
 
         return "You are an experienced e-commerce copywriter. Write a compelling product description in English.\n"
             . "Writing style: {$toneDesc}\n"
-            . "Format: Plain flowing text without headings, approximately 100–200 words.\n"
-            . "Reply with ONLY the finished description – no commentary, no introduction.";
+            . "Format: Plain flowing text without headings, approximately 100-200 words.\n"
+            . "Reply with ONLY the finished description - no commentary, no introduction.";
     }
 }
